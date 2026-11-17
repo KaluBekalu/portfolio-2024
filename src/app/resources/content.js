@@ -95,7 +95,7 @@ const about = {
         <br />
         <br />
         Currently building web applications and independent products through
-        Tibeb Labs, including Tibeb Chat and LoopCam. Previously contributed
+        Tibeb Labs, including Tibeb Chat, LoopCam, and Lyriqa. Previously contributed
         to SMYL Fitness Rx, a fall-prevention platform for older adults.
       </>
     ),
@@ -110,7 +110,7 @@ const about = {
         role: "Freelance Full-Stack Engineer",
         achievements: [
           <>Build web applications and AI features with React, TypeScript, Node.js, and Python, from implementation through deployment.</>,
-          <>Build and ship independent products including Tibeb Chat, an embeddable RAG assistant, and LoopCam, a native macOS virtual camera.</>,
+          <>Build and ship independent products including Tibeb Chat, an embeddable RAG assistant; LoopCam, a native macOS virtual camera; and Lyriqa, an App Store app for Ethiopian worship song lyrics, with a web version.</>,
         ],
         images: [],
       },

@@ -4,6 +4,8 @@ import { AvatarGroup, Button, Dialog, Flex, Heading, RevealFx, SmartImage, Text 
 import { ReactNode, useEffect, useState } from "react";
 import { useTranslations } from 'next-intl';
 
+const AUTOPLAY_MS = 4000;
+
 interface ProjectCardProps {
     href: string;
     images: string[];
@@ -26,8 +28,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     const [activeIndex, setActiveIndex] = useState(0);
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isPaused, setIsPaused] = useState(false);
 
     const t = useTranslations();
+
+    // Autoplay through multiple images; pauses on hover and respects reduced motion.
+    // Depends on activeIndex so a manual click restarts the countdown.
+    useEffect(() => {
+        if (images.length < 2 || isPaused) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const timer = setTimeout(() => {
+            handleControlClick((activeIndex + 1) % images.length);
+        }, AUTOPLAY_MS);
+        return () => clearTimeout(timer);
+    }, [activeIndex, isPaused, images.length]);
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -61,7 +75,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <Flex
             fillWidth gap="m"
             direction="column">
-            {images[activeIndex] && <Flex onClick={handleImageClick}>
+            {images[activeIndex] && <Flex
+                onClick={handleImageClick}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}>
                 <RevealFx
                     style={{width: '100%'}}
                     delay={0.4}

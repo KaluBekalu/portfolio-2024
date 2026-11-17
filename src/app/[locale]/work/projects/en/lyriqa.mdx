@@ -1,0 +1,41 @@
+---
+title: "Lyriqa: an App Store app for Ethiopian worship song lyrics, searchable in Ge'ez or English letters"
+publishedAt: "2026-11-07"
+summary: "An iPhone and iPad app on the App Store for the lyrics of mezmur, the worship songs sung in Ethiopian and Eritrean churches. Built in Expo, with a Next.js and PostgreSQL website and API behind it. Over 3,100 songs, and search that works whether you type in the Ethiopian script or in English letters."
+images:
+  - "/images/projects/lyriqa/appstore-01.png"
+  - "/images/projects/lyriqa/app-01.png"
+  - "/images/projects/lyriqa/app-02.png"
+  - "/images/projects/lyriqa/cover-01.png"
+team:
+  - name: "Kalkidan Aleme"
+    role: "Creator & Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/kalkidanaleme"
+---
+
+## Overview
+
+Mezmur (መዝሙር) are the worship songs sung in Ethiopian and Eritrean churches, mostly in Amharic, Tigrinya, and Afaan Oromoo. Amharic and Tigrinya are written in Ge'ez, the Ethiopian script, but a lot of people type them in English letters, and everyone spells them differently. So you remember a line of a song and can't find it. Lyriqa is built for that. It's an [iPhone and iPad app on the App Store](https://apps.apple.com/us/app/lyriqa/id6826993792), out since November 7, 2026, with a [website](https://lyriqa.tibeblabs.com) behind it. Between them there are over 3,100 songs from 192 singers and choirs.
+
+Type "eyulign" in English letters and you get እዩልኝ, the same word in Ge'ez.
+
+## What it does
+
+- **The App Store app**: built in Expo (React Native), reading from the site's public API. Search, song pages, singers, choirs, albums, and categories.
+- **Search in either script**: every song stores a transliterated search string plus a consonant skeleton, so spelling variants still land. Exact matches rank first. Postgres trigram indexes keep it fast.
+- **Song pages**: lyrics set in a serif made for Ethiopic script, with the chorus styled apart from the verses, a YouTube embed when there is one, and a print stylesheet.
+- **Presentation mode**: one stanza per screen for choir practice or a projector. Arrow keys to move, plus and minus for font size.
+- **Contributions without an account**: anyone can submit a new song or a correction. Corrections show up in the admin panel as a side-by-side diff, and approving one publishes it.
+
+## Engineering notes
+
+The web app and the mobile app share one zero-dependency TypeScript package for the lyrics parser, the Ge'ez transliteration, and the API types. Both get the same search behavior and the same idea of where a chorus starts.
+
+Choruses were the hard part. A lot of the imported songs had no chorus marker, or one typed several different ways. The parser handles the usual አዝ፦ variants and spots repeated stanzas. For the rest I ran a one-off labeling pass with Claude Haiku on the Batches API, and a validation step threw out any labeling that didn't fit the song before anything was written back. It labeled 1,396 songs. It skipped 199, mostly because the "chorus" it found was more than 60% of the song, and those are still waiting on me.
+
+218 tests between Vitest and Playwright run in GitHub Actions on every pull request. Public submissions go through a Turnstile bot check and a per-IP rate limit.
+
+## Tech Stack
+
+Next.js 16 (App Router), React 19, Prisma 7 and PostgreSQL, Tailwind CSS v4, Expo (React Native), Vitest, Playwright, GitHub Actions, Cloudflare Turnstile.

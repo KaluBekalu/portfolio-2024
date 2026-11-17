@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { CustomMDX } from '@/components/mdx'
 import { getPosts } from '@/app/utils/utils'
-import { AvatarGroup, Button, Flex, Heading, SmartImage, Text } from '@/once-ui/components'
+import { AvatarGroup, Button, Carousel, Flex, Heading, SmartImage, Text } from '@/once-ui/components'
 import { baseURL, renderContent } from '@/app/resources';
 import { routing } from '@/i18n/routing';
 import { unstable_setRequestLocale } from 'next-intl/server';
@@ -135,7 +135,14 @@ export default function Project({ params }: WorkParams) {
 					{post.metadata.title}
 				</Heading>
 			</Flex>
-			{post.metadata.images.length > 0 && (
+			{post.metadata.images.length > 1 ? (
+				<Carousel
+					revealedByDefault
+					images={post.metadata.images.map((src: string, i: number) => ({
+						src,
+						alt: `${post.metadata.title} image ${i + 1}`,
+					}))}/>
+			) : post.metadata.images.length === 1 && (
 				<SmartImage
 					aspectRatio="16 / 9"
 					radius="m"

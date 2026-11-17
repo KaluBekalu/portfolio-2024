@@ -14,6 +14,8 @@ interface CarouselProps {
     aspectRatio?: string;
     sizes?: string;
     revealedByDefault?: boolean;
+    /** Milliseconds between automatic slides; 0 turns autoplay off. */
+    autoplay?: number;
 }
 
 const Carousel: React.FC<CarouselProps> = ({
@@ -22,9 +24,21 @@ const Carousel: React.FC<CarouselProps> = ({
     aspectRatio = '16 / 9',
     sizes,
     revealedByDefault = false,
+    autoplay = 4000,
 }) => {
     const [activeIndex, setActiveIndex] = useState<number>(0);
     const [isTransitioning, setIsTransitioning] = useState(revealedByDefault);
+    const [isPaused, setIsPaused] = useState(false);
+
+    // Autoplay; pauses on hover, respects reduced motion, restarts after a manual click.
+    useEffect(() => {
+        if (!autoplay || images.length < 2 || isPaused) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const timer = setTimeout(() => {
+            handleControlClick((activeIndex + 1) % images.length);
+        }, autoplay);
+        return () => clearTimeout(timer);
+    }, [activeIndex, isPaused, images.length, autoplay]);
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -66,7 +80,10 @@ const Carousel: React.FC<CarouselProps> = ({
 
     return (
         <Flex fillWidth gap="12" direction="column">
-            <Flex onClick={handleImageClick}>
+            <Flex
+                onClick={handleImageClick}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}>
                 <RevealFx
                     revealedByDefault={revealedByDefault}
                     style={{ width: '100%' }}
