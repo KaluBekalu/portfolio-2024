@@ -95,7 +95,7 @@ const about = {
         <br />
         <br />
         Currently building web applications and independent products through
-        Tibeb Labs, including Tibeb Chat, LoopCam, and Lyriqa. I also do contract
+        Tibeb Labs, including Tibeb Chat, LoopCam, Lyriqa, and Clue Ladder. I also do contract
         AI evaluation work with Alignerr, building real projects with a frontier
         AI coding assistant and judging what it writes. Previously contributed
         to SMYL Fitness Rx, a fall-prevention platform for older adults.
@@ -123,7 +123,7 @@ const about = {
         role: "Freelance Full-Stack Engineer",
         achievements: [
           <>Build web applications and AI features with React, TypeScript, Node.js, and Python, from implementation through deployment.</>,
-          <>Build and ship independent products including Tibeb Chat, an embeddable RAG assistant; LoopCam, a native macOS virtual camera; and Lyriqa, an App Store app for Ethiopian worship song lyrics, with a web version.</>,
+          <>Build and ship independent products including Tibeb Chat, an embeddable RAG assistant; LoopCam, a native macOS virtual camera; Lyriqa, an App Store app for Ethiopian worship song lyrics, with a web version; and Clue Ladder, a party word game with live tournaments.</>,
         ],
         images: [],
       },

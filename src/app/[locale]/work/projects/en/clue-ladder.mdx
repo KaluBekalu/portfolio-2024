@@ -1,0 +1,42 @@
+---
+title: "Clue Ladder: a party word game with live tournaments, on the App Store"
+publishedAt: "2026-11-26"
+summary: "A party word game for iPhone and the browser. One person gives one-word clues, their partner guesses, and they get sixty seconds to climb ten words up the alphabet. Tournaments run live from one phone while everyone else joins by QR code. Expo and React Native in front, Cloudflare Durable Objects behind it."
+images:
+  - "/images/projects/clue-ladder/game-01.png"
+  - "/images/projects/clue-ladder/tournament-01.png"
+team:
+  - name: "Kalkidan Aleme"
+    role: "Creator & Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/kalkidanaleme"
+---
+
+## Overview
+
+I saw a round from an 80s game show in a TikTok clip, wanted to play it with friends, and couldn't find a decent version. So I made one. Clue Ladder has been on the [App Store](https://apps.apple.com/us/app/clue-ladder/id6836487229) since late November 2026, and it also runs [in a browser](https://clueladder.tibeblabs.com).
+
+You get ten words, one for each of ten letters in a row, and sixty seconds. The clue giver can only say one word at a time. For HARBOR you might try "ships", then "dock", then "port". Say any part of the answer and that's a foul.
+
+## What it does
+
+- **Two players, one phone**: no sign-up, works offline, over 1,300 words in three levels. The phone reads each new letter out loud, so the guesser knows what the answer starts with.
+- **Tournaments for a full room**: a host starts one and everyone joins from their own phone with a four-letter code or a QR code. The QR code opens the web version, so nobody has to install anything. Teams of two are drawn at random, a referee confirms answers and calls fouls, every team plays a qualifying run, and the best teams meet in a knockout.
+- **A second screen**: the game can go up on a TV or any external display while the phones run the round.
+- No accounts and no ads.
+
+## Engineering notes
+
+It's one Expo and React Native codebase for iPhone, Android and the web, with Expo Router and Reanimated, built and submitted with EAS.
+
+Tournaments run on Cloudflare Workers. Each one gets its own Durable Object, backed by SQLite, holding a hibernatable WebSocket for every phone in the room. I capped a tournament at 120 connections and rate limit each socket, so one misbehaving phone can't flood everyone else.
+
+I wanted the game up on the TV, and Expo has no module for external displays. So I wrote a small one in Swift and Kotlin: an external-display scene on iOS, the Presentation API on Android.
+
+The app's tested with Jest and React Native Testing Library, the tournament Worker with Vitest, and the whole thing with nine Playwright end-to-end specs. I built it with Claude Code, working from specs and plans that live in the repo.
+
+Android is in review on Google Play. New personal developer accounts have to run a closed test first, so for now it's iPhone and the browser.
+
+## Tech Stack
+
+Expo SDK 58, React Native 0.88, Expo Router, TypeScript, Reanimated, EAS, Cloudflare Workers and Durable Objects, Swift, Kotlin, Jest, Vitest, Playwright.
