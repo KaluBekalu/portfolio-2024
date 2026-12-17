@@ -95,7 +95,9 @@ const about = {
         <br />
         <br />
         Currently building web applications and independent products through
-        Tibeb Labs, including Tibeb Chat, LoopCam, and Lyriqa. Previously contributed
+        Tibeb Labs, including Tibeb Chat, LoopCam, and Lyriqa. I also do contract
+        AI evaluation work with Alignerr, building real projects with a frontier
+        AI coding assistant and judging what it writes. Previously contributed
         to SMYL Fitness Rx, a fall-prevention platform for older adults.
       </>
     ),
@@ -104,6 +106,17 @@ const about = {
     display: true,
     title: "Work Experience",
     experiences: [
+      {
+        company: "Alignerr",
+        timeframe: "December 2026 - Present",
+        role: "AI Evaluation Contractor, Software Engineering",
+        achievements: [
+          <>Build real software on my own codebases with a frontier AI coding assistant; the recorded sessions are used to train and evaluate an AI model developer's models.</>,
+          <>Write the spec, run and test what the assistant builds, read every diff, and push back on design choices I didn't ask for.</>,
+          <>First project: Bete, a rental app for Addis Ababa. The approved plan is a trust engine that matches duplicate listings across Amharic and English and keeps a rent median spam can't move.</>,
+        ],
+        images: [],
+      },
       {
         company: "Tibeb Labs",
         timeframe: "2025 - Present",
